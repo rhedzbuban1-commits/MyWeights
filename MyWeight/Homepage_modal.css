@@ -1,0 +1,157 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 45, 55, 0.65);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.how-modal {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    transform: translateY(25px) scale(0.96);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay.active .how-modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: #f0f5f4;
+    color: #34495E;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.modal-close:hover {
+    background: #D1F2EB;
+    transform: rotate(90deg);
+}
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    background: #D1F2EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.how-modal h2 {
+    color: #34495E;
+    font-size: 27px;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.how-modal > p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.modal-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.modal-feature {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 15px;
+    background: #f5fbf9;
+    border: 1px solid #e3f2ed;
+    border-radius: 13px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.modal-feature:hover {
+    transform: translateX(5px);
+    background: #eaf8f4;
+}
+
+.modal-feature > span {
+    font-size: 25px;
+}
+
+.modal-feature strong {
+    color: #34495E;
+    font-size: 14px;
+}
+
+.modal-feature p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+}
+
+.modal-message {
+    margin: 20px 0;
+    padding: 13px;
+    border-radius: 10px;
+    background: #D1F2EB;
+    color: #34495E;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-start {
+    width: 100%;
+    text-align: center;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .how-modal {
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+
+    .how-modal h2 {
+        font-size: 22px;
+    }
+
+    .modal-feature {
+        padding: 12px;
+    }
+}
